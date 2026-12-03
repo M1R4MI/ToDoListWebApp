@@ -76,7 +76,10 @@ jobs:
 
       - name: Debug coverage files
         if: always()
-        run: find . -name "*opencover*" -not -path "*/node_modules/*"
+        shell: pwsh
+        run: |
+          Get-ChildItem -Recurse -Filter "*opencover*" -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+          Select-String -Path ./Backend/ToDoList.xUnitTest/*.csproj -Pattern "coverlet"
 
       - name: Publish Code Coverage Report
         if: always()
