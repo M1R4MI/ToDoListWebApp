@@ -74,6 +74,10 @@ jobs:
         if: always()
         run: dotnet sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
 
+      - name: Debug coverage files
+        if: always()
+        run: find . -name "*opencover*" -not -path "*/node_modules/*"
+
       - name: Publish Code Coverage Report
         if: always()
         uses: actions/upload-artifact@v7
