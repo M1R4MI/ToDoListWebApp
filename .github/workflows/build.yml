@@ -80,4 +80,4 @@ jobs:
         with:
           name: Code Coverage Report
           path: |
-            ./coverage/coverage.opencover.xml
+            ${{ github.workspace }}/coverage/coverage.opencover.xml
