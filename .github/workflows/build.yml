@@ -67,7 +67,8 @@ jobs:
       - name: Build
         run: dotnet build ./Backend/ToDoList.sln --configuration Release
 
-     # - name: Run Unit Tests
+      - name: Run Unit Tests
+        run: dotnet test ./Backend/ToDoList.XUnitTest/ToDoList.xUnitTest.csproj --configuration Release --no-build --verbosity normal /p:CollectCoverage=true /p:CoverletOutputFormat=opencover /p:CoverletOutput=../../coverage/coverage.opencover.xml
       
       - name: SonarScanner End
         if: always()
