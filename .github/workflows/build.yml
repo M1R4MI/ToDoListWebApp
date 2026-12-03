@@ -62,13 +62,13 @@ jobs:
 
       - name: SonarScanner Begin
         run: |
-          dotnet sonarscanner begin /v:"ToDoListWebApp" /k:"m1r4mi_ToDoListWebApp" /o:"m1r4mi" /d:sonar.token="${{secrets.SONAR_TOKEN }}" /d:sonar.host.url="https://sonarcloud.io" /d:sonar.exclusions="**/node_modules/**,**/bin/**,**/obj/**,**/dist/**,**/.angular/**,**/coverage/**" /d:sonar.test.inclusions="**/*.spec.ts" /d:sonar.typescript.tsconfigPaths="frontend/tsconfig.json,frontend/tsconfig.app.json,frontend/tsconfig.spec.json" /d:sonar.javascript.lcov.reportPaths="frontend/coverage/**/lcov.info" /d:sonar.cs.opencover.reportsPaths="./coverage/coverage.opencover.xml" /d:sonar.coverage.exclusions="**/Persistence/Migrations/**,**/*.spec.ts,**/main.ts,**/*.module.ts,**/environments/**"
+          dotnet sonarscanner begin /v:"ToDoListWebApp" /k:"m1r4mi_ToDoListWebApp" /o:"m1r4mi" /d:sonar.token="${{secrets.SONAR_TOKEN }}" /d:sonar.host.url="https://sonarcloud.io" /d:sonar.exclusions="**/node_modules/**,**/bin/**,**/obj/**,**/dist/**,**/.angular/**,**/coverage/**" /d:sonar.test.inclusions="**/*.spec.ts" /d:sonar.typescript.tsconfigPaths="frontend/tsconfig.json,frontend/tsconfig.app.json,frontend/tsconfig.spec.json" /d:sonar.javascript.lcov.reportPaths="frontend/coverage/**/lcov.info" /d:sonar.cs.opencover.reportsPaths="${{ github.workspace }}/coverage/coverage.opencover.xml" /d:sonar.coverage.exclusions="**/Persistence/Migrations/**,**/*.spec.ts,**/main.ts,**/*.module.ts,**/environments/**"
 
       - name: Build
         run: dotnet build ./Backend/ToDoList.sln --configuration Release
 
       - name: Run Unit Tests
-        run: dotnet test ./Backend/ToDoList.xUnitTest/ToDoList.xUnitTest.csproj --configuration Release --no-build --verbosity normal /p:CollectCoverage=true /p:CoverletOutputFormat=opencover /p:CoverletOutput=../../coverage/coverage.opencover.xml
+        run: dotnet test ./Backend/ToDoList.xUnitTest/ToDoList.xUnitTest.csproj --configuration Release --no-build --verbosity normal /p:CollectCoverage=true /p:CoverletOutputFormat=opencover /p:CoverletOutput=${{ github.workspace }}/coverage/coverage.opencover.xml
       
       - name: SonarScanner End
         if: always()
@@ -80,4 +80,4 @@ jobs:
         with:
           name: Code Coverage Report
           path: |
-            ./coverage/coverage.opencover.xml
+            ${{ github.workspace }}/coverage/coverage.opencover.xml
